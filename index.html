@@ -498,16 +498,18 @@ footer b{color:#fff;letter-spacing:.2em}
   <button class="sx" id="mx">×</button>
   <div id="form">
     <h3>Almost there</h3><div class="when" id="when"></div>
-    <div class="fld"><label>Name</label><div id="f1">Your name</div></div>
-    <div class="fld"><label>Email</label><div id="f2">you@email.com</div></div>
-    <div class="fld"><label>What's your experience level?</label><div id="f3">Brand new, some trading, experienced</div></div>
-    <div class="fld"><label>Goals for the next 6-12 months?</label><div id="f4">Tell me what you're aiming for</div></div>
-    <div class="fld"><label>What's stopping you right now?</label><div id="f5">What's in the way?</div></div>
-    <div class="fld"><label>Ready to start if it's a fit?</label><div id="f6">Yes / not sure yet</div></div>
-    <div class="fld"><label>How would your life look if you hit that goal?</label><div id="f7">Describe it</div></div>
+    <div class="fld"><label>Name</label><input class="inp" id="i1" required autocomplete="name" placeholder="Your name"></div>
+    <div class="fld"><label>Email</label><input class="inp" id="i2" type="email" required autocomplete="email" placeholder="you@email.com"></div>
+    <div class="fld"><label>Phone or Instagram handle (optional)</label><input class="inp" id="i8" placeholder="@yourhandle or phone"></div>
+    <div class="fld"><label>What's your experience level?</label><input class="inp" id="i3" placeholder="Brand new, some experience, experienced"></div>
+    <div class="fld"><label>Goals for the next 6-12 months?</label><input class="inp" id="i4" placeholder="Tell me what you're aiming for"></div>
+    <div class="fld"><label>What's stopping you right now?</label><input class="inp" id="i5" placeholder="What's in the way?"></div>
+    <div class="fld"><label>Ready to start if it's a fit?</label><input class="inp" id="i6" placeholder="Yes / not sure yet"></div>
+    <div class="fld"><label>How would your life look if you hit that goal?</label><input class="inp" id="i7" placeholder="Describe it"></div>
+    <div id="ferr" style="display:none;color:#b42318;font-weight:600;font-size:14px;margin:6px 0"></div>
     <button class="btn fill" id="confirm" style="width:100%;justify-content:center;margin-top:10px">Confirm my call →</button>
   </div>
-  <div class="ok" id="ok"><div class="tick2">✓</div><h3>You're booked!</h3><p style="color:var(--mut);margin-top:10px;line-height:1.6" id="okmsg"></p></div>
+  <div class="ok" id="ok"><div class="tick2">✓</div><h3>Got it.</h3><p style="color:var(--mut);margin-top:10px;line-height:1.6" id="okmsg"></p></div>
 </div></div>
 
 <script>
@@ -556,12 +558,25 @@ mk();
 $$('#days div').forEach((d,i)=>d.onclick=()=>{$$('#days div').forEach(x=>x.classList.remove('on'));d.classList.add('on');day=i;mk()});
 let chosen='';
 function pick(d){$$('.slot').forEach(x=>x.classList.remove('sel'));d.classList.add('sel');chosen=d.dataset.t+' PM';
-  setTimeout(()=>{$('#when').textContent=dayNames[day]+' at '+chosen+' · Winnipeg time · 30 min on Zoom';$('#form').style.display='block';$('#ok').style.display='none';$('#modal').classList.add('open');fill()},350)}
+  setTimeout(()=>{$('#when').textContent=dayNames[day]+' at '+chosen+' · Winnipeg time · 30 min on Zoom';$('#form').style.display='block';$('#ok').style.display='none';$('#modal').classList.add('open')},350)}
 function fill(){const v=['Alex Morgan','alex@email.com','Brand new','Quit my 9 to 5 in 12 months','No clear plan or guidance','Yes, ready to start','Time freedom and travel'];
   const ph=['Your name','you@email.com','Brand new, some trading, experienced',"Tell me what you're aiming for","What's in the way?",'Yes / not sure yet','Describe it'];
   v.forEach((t,i)=>{const el=$('#f'+(i+1));el.className='';el.textContent=ph[i];setTimeout(()=>{el.textContent=t;el.className='f'},400+i*320)})}
 $('#mx').onclick=()=>$('#modal').classList.remove('open');
-$('#confirm').onclick=()=>{$('#form').style.display='none';$('#ok').style.display='block';$('#okmsg').textContent=dayNames[day]+' at '+chosen+', Winnipeg time. Your Zoom link is on its way to your inbox.'};
+$('#confirm').onclick=async()=>{
+  const err=$('#ferr'),btn=$('#confirm');err.style.display='none';
+  const name=$('#i1').value.trim(),email=$('#i2').value.trim();
+  if(!name||!/^\S+@\S+\.\S+$/.test(email)){err.textContent='Please add your name and a valid email so Daniel can confirm your call.';err.style.display='block';return}
+  const when=dayNames[day]+' at '+chosen+' (Winnipeg time, 30 min on Zoom)';
+  btn.disabled=true;btn.textContent='Sending...';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/Daniel@freedmglobal.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'New call booking: '+name+' · '+when,_replyto:email,_captcha:'false',_template:'table',Time_slot:when,Name:name,Email:email,Phone_or_Instagram:$('#i8').value,Experience_level:$('#i3').value,Goals_6_12_months:$('#i4').value,Blockers:$('#i5').value,Ready_to_start:$('#i6').value,Life_after_goal:$('#i7').value})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||String(d.success)!=='true')throw new Error(d.message||('HTTP '+r.status));
+    $('#form').style.display='none';$('#ok').style.display='block';$('#okmsg').textContent='Got it. Daniel will confirm your call by email. ('+when+')';
+  }catch(e){err.textContent='Sorry, your request did not go through ('+e.message+'). Please try again, or email Daniel@freedmglobal.com.';err.style.display='block'}
+  finally{btn.disabled=false;btn.textContent='Confirm my call →'}
+};
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')});
 </script>
 <script>document.querySelectorAll('.fz .bd').forEach(b=>{const f=()=>{document.querySelectorAll('.fz .bd').forEach(x=>x.classList.remove('on'));b.classList.add('on');const[n,t]=b.dataset.t.split('|');document.getElementById('fztip').innerHTML='<b>'+n+'.</b> '+t};b.addEventListener('mouseenter',f);b.addEventListener('click',f)});</script>
