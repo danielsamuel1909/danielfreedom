@@ -298,7 +298,7 @@ footer b{color:#fff;letter-spacing:.2em}
 .pkr a.q:hover{background:var(--txt);color:#fff}
 .pkd{text-align:center;color:var(--mut);font-size:13px;padding:14px 0;font-style:italic}
 @media(max-width:700px){.pkr{grid-template-columns:1fr}.pkr a.q{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}}
-</style></head><body>
+.bookbtn{width:100%;justify-content:center;font-size:18px;padding:18px 24px;min-height:58px}.embedwrap{background:#fff;border-radius:18px;overflow:hidden}.embedwrap iframe{display:block;min-height:620px}@media(max-width:600px){.cal{padding:18px}.embedwrap iframe{height:760px}}</style></head><body>
 <div id="cur"></div><div id="dot"></div>
 
 <nav id="nav">
@@ -459,12 +459,13 @@ footer b{color:#fff;letter-spacing:.2em}
 
 <section class="s dark" id="book" data-nav="dark">
   <div class="wrap bk">
-    <div class="reveal"><span class="tag">07 • Book a call</span><h2>Let's talk about <em class="g">your goals.</em></h2><p class="sub">30 minutes, no pressure. Pick a time, answer a few quick questions, and I'll show up ready.</p></div>
+    <div class="reveal"><span class="tag">07 • Book a call</span><h2>Let's talk about <em class="g">your goals.</em></h2><p class="sub">30 minutes, no pressure. Pick a time and I'll show up ready.</p></div>
     <div class="cal reveal d1">
-      <div class="hd">Book a Call with Daniel<span>30 min · Zoom</span></div>
-      <div class="days" id="days"></div></div>
-      <div class="slots" id="slots"></div>
-      <div class="meta" id="tzmeta">Winnipeg time (America/Winnipeg) · Mon to Sat · 12pm to 5pm · 30 min on Zoom</div><div class="meta" id="tzlocal" style="margin-top:6px"></div>
+      <div class="hd">Book a Call with Daniel<span>30 min</span></div>
+      <a class="btn fill bookbtn" href="https://calendar.app.google/AM4bWfmqXrxfppTW6" target="_blank" rel="noopener">Book your call →</a>
+      <div class="meta" style="margin:12px 0 18px">Pick a time that works for you. Available times and your local time zone show right on the booking page.</div>
+      <div class="embedwrap"><iframe id="gcal" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0vAiIICHcb1WdNMh8YQRuWD6g5IaGUXN59rAzrPE3c5x6sw62D1GxF1gBiu9mQJIwc0xTSdyJ_?gv=true" title="Book a call with Daniel" loading="lazy" style="border:0" width="100%" height="700" frameborder="0"></iframe></div>
+      <div class="meta" style="margin-top:18px">Prefer a message? <a href="#" id="contactOpen" style="color:#a8dcff;text-decoration:underline">Contact Daniel</a> or email <a href="mailto:Daniel@freedmglobal.com" style="color:#a8dcff">Daniel@freedmglobal.com</a></div>
     </div>
   </div>
 </section>
@@ -497,18 +498,14 @@ footer b{color:#fff;letter-spacing:.2em}
 <div class="modal" id="modal"><div class="mb" style="position:relative">
   <button class="sx" id="mx">×</button>
   <div id="form">
-    <h3>Almost there</h3><div class="when" id="when"></div>
+    <h3>Message Daniel</h3><div class="when" id="when">Prefer a message? Send your details and Daniel will reach out.</div>
     <div class="fld"><label>Full name</label><input class="inp" id="i1" required autocomplete="name" placeholder="Your full name"></div>
     <div class="fld"><label>Email</label><input class="inp" id="i2" type="email" required autocomplete="email" placeholder="you@email.com"></div>
-    <div class="fld"><label>Phone number (so Daniel can reach you)</label><input class="inp" id="i9" type="tel" required autocomplete="tel" placeholder="+1 204 555 0123"></div>
+    <div class="fld"><label>Phone number</label><input class="inp" id="i9" type="tel" required autocomplete="tel" placeholder="+1 204 555 0123"></div>
     <div class="fld"><label>Instagram handle (optional)</label><input class="inp" id="i8" placeholder="@yourhandle"></div>
-    <div class="fld"><label>What's your experience level?</label><input class="inp" id="i3" placeholder="Brand new, some experience, experienced"></div>
-    <div class="fld"><label>Goals for the next 6-12 months?</label><input class="inp" id="i4" placeholder="Tell me what you're aiming for"></div>
-    <div class="fld"><label>What's stopping you right now?</label><input class="inp" id="i5" placeholder="What's in the way?"></div>
-    <div class="fld"><label>Ready to start if it's a fit?</label><input class="inp" id="i6" placeholder="Yes / not sure yet"></div>
-    <div class="fld"><label>How would your life look if you hit that goal?</label><input class="inp" id="i7" placeholder="Describe it"></div>
+    <div class="fld"><label>Message</label><textarea class="inp" id="i3" rows="4" placeholder="What would you like to talk about?"></textarea></div>
     <div id="ferr" style="display:none;color:#b42318;font-weight:600;font-size:14px;margin:6px 0"></div>
-    <button class="btn fill" id="confirm" style="width:100%;justify-content:center;margin-top:10px">Confirm my call →</button>
+    <button class="btn fill" id="confirm" style="width:100%;justify-content:center;margin-top:10px">Send message →</button>
   </div>
   <div class="ok" id="ok"><div class="tick2">✓</div><h3>Got it.</h3><p style="color:var(--mut);margin-top:10px;line-height:1.6" id="okmsg"></p></div>
 </div></div>
@@ -552,58 +549,25 @@ $('#esend').onclick=()=>{$('#eform').style.display='none';$('#eok').style.displa
 // faq
 $$('.faq-i').forEach(i=>i.querySelector('.faq-q').addEventListener('click',()=>{const o=i.classList.contains('open');$$('.faq-i').forEach(x=>x.classList.remove('open'));if(!o)i.classList.add('open')}));
 // booking (mock, sample answers)
-const TZ='America/Winnipeg',times=[[12,0],[12,30],[13,0],[13,30],[14,0],[14,30],[15,0],[15,30],[16,0],[16,30]];
-function parts(ts,tz){const o={};new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'}).formatToParts(new Date(ts)).forEach(x=>{if(x.type!=='literal')o[x.type]=+x.value});return o}
-function offs(ts,tz){const o=parts(ts,tz);return Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute,o.second)-Math.floor(ts/1000)*1000}
-function wpg(y,m,d,h,mi){let g=Date.UTC(y,m-1,d,h,mi);for(let i=0;i<3;i++){g=Date.UTC(y,m-1,d,h,mi)-offs(g,TZ)}return g}
-function fmtD(ts,tz,opt){return new Intl.DateTimeFormat('en-US',Object.assign({timeZone:tz},opt)).format(new Date(ts))}
-function tzAbbr(ts,tz){const x=new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'short'}).formatToParts(new Date(ts)).find(p=>p.type==='timeZoneName');return x?x.value:tz}
-const myTZ=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
-let dayList=[],sel=null,selSlot=null;
-function build(){const now=Date.now(),t=parts(now,TZ);dayList=[];
-  for(let i=0;i<14;i++){const u=new Date(Date.UTC(t.year,t.month-1,t.day+i)),dow=u.getUTCDay();if(dow===0)continue;
-    const y=u.getUTCFullYear(),m=u.getUTCMonth()+1,d=u.getUTCDate();
-    const slots=times.map(([h,mi])=>({h,mi,ts:wpg(y,m,d,h,mi)})).filter(s=>s.ts>now);
-    if(slots.length)dayList.push({y,m,d,dow,slots,ts:wpg(y,m,d,12,0)})}
-  const box=$('#days');box.innerHTML='';
-  dayList.forEach((x,i)=>{const el=document.createElement('div');el.innerHTML=fmtD(x.ts,TZ,{weekday:'short'}).toUpperCase()+'<small>'+fmtD(x.ts,TZ,{month:'short',day:'numeric'})+'</small>';el.onclick=()=>{sel=i;paint()};box.appendChild(el)});
-  sel=0;paint();
-  const ab=dayList.length?tzAbbr(dayList[0].ts,TZ):'';$('#tzmeta').textContent='All times are Winnipeg time ('+ab+', America/Winnipeg) · Mon to Sat · 12pm to 5pm · 30 min on Zoom';
-  if(myTZ&&myTZ!==TZ)$('#tzlocal').textContent='Your time zone: '+myTZ+'. Times below are Winnipeg time; your local time shows in the confirmation.'}
-function paint(){[...$('#days').children].forEach((e,i)=>e.classList.toggle('on',i===sel));const s=$('#slots');s.innerHTML='';const x=dayList[sel];if(!x){s.textContent='No times available right now. Please email Daniel@freedmglobal.com.';return}
-  x.slots.forEach(sl=>{const d=document.createElement('div');d.className='slot';d.textContent=fmtD(sl.ts,TZ,{hour:'numeric',minute:'2-digit'});d.onclick=()=>pick(d,sl);s.appendChild(d)})}
-function whenInfo(){const ts=selSlot.ts,w=fmtD(ts,TZ,{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' at '+fmtD(ts,TZ,{hour:'numeric',minute:'2-digit'})+' Winnipeg time ('+tzAbbr(ts,TZ)+')';
-  let loc='';if(myTZ&&myTZ!==TZ)loc=fmtD(ts,myTZ,{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' at '+fmtD(ts,myTZ,{hour:'numeric',minute:'2-digit'})+' ('+tzAbbr(ts,myTZ)+', '+myTZ+')';
-  return{w:w,loc:loc,iso:new Date(ts).toISOString()}}
-build();
-function pick(d,sl){document.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));d.classList.add('sel');selSlot=sl;const wi=whenInfo();
-  setTimeout(()=>{$('#when').textContent=wi.w+' · 30 min on Zoom'+(wi.loc?' · Your time: '+wi.loc:'');$('#form').style.display='block';$('#ok').style.display='none';$('#ferr').style.display='none';$('#modal').classList.add('open')},250)}
-function fill(){const v=['Alex Morgan','alex@email.com','Brand new','Quit my 9 to 5 in 12 months','No clear plan or guidance','Yes, ready to start','Time freedom and travel'];
-  const ph=['Your name','you@email.com','Brand new, some trading, experienced',"Tell me what you're aiming for","What's in the way?",'Yes / not sure yet','Describe it'];
-  v.forEach((t,i)=>{const el=$('#f'+(i+1));el.className='';el.textContent=ph[i];setTimeout(()=>{el.textContent=t;el.className='f'},400+i*320)})}
+$('#contactOpen').onclick=e=>{e.preventDefault();$('#form').style.display='block';$('#ok').style.display='none';$('#ferr').style.display='none';$('#modal').classList.add('open')};
 $('#mx').onclick=()=>$('#modal').classList.remove('open');
 $('#confirm').onclick=async()=>{
   const err=$('#ferr'),btn=$('#confirm');err.style.display='none';
   const bad=m=>{err.textContent=m;err.style.display='block'};
-  const name=$('#i1').value.trim(),email=$('#i2').value.trim(),phone=$('#i9').value.trim(),ig=$('#i8').value.trim(),digits=phone.replace(/\D/g,'');
-  if(!selSlot)return bad('Please pick a day and time first.');
+  const name=$('#i1').value.trim(),email=$('#i2').value.trim(),phone=$('#i9').value.trim(),ig=$('#i8').value.trim(),msg=$('#i3').value.trim(),digits=phone.replace(/\D/g,'');
   if(name.length<2||!/\s/.test(name))return bad('Please add your full name.');
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return bad('Please add a valid email so Daniel can confirm your call.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return bad('Please add a valid email so Daniel can reply.');
   if(!/^\+?[\d\s().-]+$/.test(phone)||digits.length<7||digits.length>15)return bad('Please add a valid phone number (7 to 15 digits) so Daniel can reach you.');
-  if(selSlot.ts<=Date.now())return bad('That time has just passed. Please pick another time.');
-  const wi=whenInfo();
-  const f=t=>new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
-  const det='Name: '+name+'\nPhone: '+phone+'\nEmail: '+email+'\nInstagram: '+(ig||'(not given)')+'\nZoom call, 30 min (Winnipeg time)';
-  const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Call with '+name+' (FREEDM)')+'&dates='+f(selSlot.ts)+'/'+f(selSlot.ts+1800000)+'&details='+encodeURIComponent(det)+'&ctz=America/Winnipeg';
+  if(msg.length<2)return bad('Please add a short message.');
   btn.disabled=true;btn.textContent='Sending...';
   try{
     const ac=new AbortController();const to=setTimeout(()=>ac.abort(),25000);
-    const r=await fetch('https://formsubmit.co/ajax/Daniel@freedmglobal.com',{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'New call booking: '+wi.w+' - '+name,_replyto:email,_captcha:'false',_template:'table',Date_and_time:wi.w+' (30 min, Zoom)',Visitor_local_time:wi.loc||'Same as Winnipeg',Booked_slot_UTC:wi.iso,Add_to_Google_Calendar:gcal,Name:name,Email:email,Phone:phone,Instagram:ig||'(not given)',Experience_level:$('#i3').value,Goals_6_12_months:$('#i4').value,Blockers:$('#i5').value,Ready_to_start:$('#i6').value,Life_after_goal:$('#i7').value})});
+    const r=await fetch('https://formsubmit.co/ajax/Daniel@freedmglobal.com',{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'New message from '+name+' (website)',_replyto:email,_captcha:'false',_template:'table',Name:name,Email:email,Phone:phone,Instagram:ig||'(not given)',Message:msg})});
     clearTimeout(to);const d=await r.json().catch(()=>({}));
     if(!r.ok||String(d.success)!=='true')throw new Error(d.message||('HTTP '+r.status));
-    $('#form').style.display='none';$('#ok').style.display='block';$('#okmsg').textContent='Got it. Your call is requested for '+wi.w+', 30 min on Zoom'+(wi.loc?' (your time: '+wi.loc+')':'')+'. Daniel will confirm your call by email.';
-  }catch(e){bad('Sorry, your request did not go through ('+(e.name==='AbortError'?'it took too long':e.message)+'). Please try again, or email Daniel@freedmglobal.com.')}
-  finally{btn.disabled=false;btn.textContent='Confirm my call →'}
+    $('#form').style.display='none';$('#ok').style.display='block';$('#okmsg').textContent='Got it. Your message is on its way to Daniel, and he will reach out to you soon.';
+  }catch(e){bad('Sorry, your message did not go through ('+(e.name==='AbortError'?'it took too long':e.message)+'). Please try again, or email Daniel@freedmglobal.com.')}
+  finally{btn.disabled=false;btn.textContent='Send message →'}
 };
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')});
 </script>
