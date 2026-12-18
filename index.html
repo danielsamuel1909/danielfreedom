@@ -125,7 +125,7 @@ h2{font-size:clamp(36px,4.4vw,62px);line-height:1.04;font-weight:800;letter-spac
 .kq p{color:#aeb9e0;line-height:1.75;font-size:16px;margin-top:12px}.kq p strong{color:#ffd58a}
 .kq .god{font-weight:800;font-size:20px;color:var(--ember);margin-top:22px}
 .kpod{display:flex;flex-direction:column;gap:20px;justify-content:center}
-.pod{display:flex;gap:18px;align-items:center;background:#fff;border-radius:26px;padding:26px;box-shadow:0 20px 50px rgba(16,26,63,.1);text-decoration:none}
+.pod{display:flex;gap:18px;align-items:center;background:#fff;border-radius:26px;padding:30px 26px;min-height:110px;box-shadow:0 20px 50px rgba(16,26,63,.1);text-decoration:none;position:relative;z-index:8;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,150,245,.2)}.pod *{pointer-events:none}
 .playbtn{flex:none;width:62px;height:62px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#1a0d00;font-size:20px;box-shadow:0 10px 30px rgba(255,138,31,.4)}
 .pod small{display:block;font-family:"JetBrains Mono",monospace;color:#d56a00;font-size:11px}
 .pod b{display:block;font-size:19px;line-height:1.25;margin:4px 0;color:var(--txt)}.pod span{font-size:13px;color:var(--mut)}
@@ -203,8 +203,8 @@ h2{font-size:clamp(36px,4.4vw,62px);line-height:1.04;font-weight:800;letter-spac
 .cal{border-radius:30px;padding:32px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);box-shadow:0 40px 90px rgba(0,0,0,.4)}
 .cal .hd{display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:800;margin-bottom:22px}
 .cal .hd span{font-size:13px;padding:7px 14px;border-radius:var(--r);background:rgba(255,178,36,.2);color:#ffd58a}
-.days,.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;text-align:center}
-.days div{font-size:12px;letter-spacing:.14em;color:#8f9bc4;font-weight:700;cursor:none}
+.days{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;text-align:center;scrollbar-width:thin}.days div{flex:0 0 74px;padding:8px 0;border-radius:14px;cursor:pointer}.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}.slot{cursor:pointer}.days div.on{background:rgba(0,170,255,.16)}@media(max-width:600px){.slots{grid-template-columns:repeat(3,1fr)}}
+.days div{font-size:12px;letter-spacing:.14em;color:#8f9bc4;font-weight:700}
 .days div small{display:block;font-size:20px;color:#fff;margin-top:6px;letter-spacing:0}
 .days div.on small{color:var(--ember)}
 .slots{margin-top:18px}
@@ -462,9 +462,9 @@ footer b{color:#fff;letter-spacing:.2em}
     <div class="reveal"><span class="tag">07 • Book a call</span><h2>Let's talk about <em class="g">your goals.</em></h2><p class="sub">30 minutes, no pressure. Pick a time, answer a few quick questions, and I'll show up ready.</p></div>
     <div class="cal reveal d1">
       <div class="hd">Book a Call with Daniel<span>30 min · Zoom</span></div>
-      <div class="days" id="days"><div class="on">MON<small>1</small></div><div>TUE<small>2</small></div><div>WED<small>3</small></div><div>THU<small>4</small></div><div>FRI<small>5</small></div><div>SAT<small>6</small></div></div>
+      <div class="days" id="days"></div></div>
       <div class="slots" id="slots"></div>
-      <div class="meta">Winnipeg time · Mon to Sat · 12pm to 6pm</div>
+      <div class="meta" id="tzmeta">Winnipeg time (America/Winnipeg) · Mon to Sat · 12pm to 5pm · 30 min on Zoom</div><div class="meta" id="tzlocal" style="margin-top:6px"></div>
     </div>
   </div>
 </section>
@@ -498,9 +498,10 @@ footer b{color:#fff;letter-spacing:.2em}
   <button class="sx" id="mx">×</button>
   <div id="form">
     <h3>Almost there</h3><div class="when" id="when"></div>
-    <div class="fld"><label>Name</label><input class="inp" id="i1" required autocomplete="name" placeholder="Your name"></div>
+    <div class="fld"><label>Full name</label><input class="inp" id="i1" required autocomplete="name" placeholder="Your full name"></div>
     <div class="fld"><label>Email</label><input class="inp" id="i2" type="email" required autocomplete="email" placeholder="you@email.com"></div>
-    <div class="fld"><label>Phone or Instagram handle (optional)</label><input class="inp" id="i8" placeholder="@yourhandle or phone"></div>
+    <div class="fld"><label>Phone number (so Daniel can reach you)</label><input class="inp" id="i9" type="tel" required autocomplete="tel" placeholder="+1 204 555 0123"></div>
+    <div class="fld"><label>Instagram handle (optional)</label><input class="inp" id="i8" placeholder="@yourhandle"></div>
     <div class="fld"><label>What's your experience level?</label><input class="inp" id="i3" placeholder="Brand new, some experience, experienced"></div>
     <div class="fld"><label>Goals for the next 6-12 months?</label><input class="inp" id="i4" placeholder="Tell me what you're aiming for"></div>
     <div class="fld"><label>What's stopping you right now?</label><input class="inp" id="i5" placeholder="What's in the way?"></div>
@@ -551,30 +552,57 @@ $('#esend').onclick=()=>{$('#eform').style.display='none';$('#eok').style.displa
 // faq
 $$('.faq-i').forEach(i=>i.querySelector('.faq-q').addEventListener('click',()=>{const o=i.classList.contains('open');$$('.faq-i').forEach(x=>x.classList.remove('open'));if(!o)i.classList.add('open')}));
 // booking (mock, sample answers)
-const times=['12:00','12:30','1:00','1:30','2:00','2:30','3:00','3:30','4:00','4:30','5:00','5:30'];
-const dayNames=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];let day=0;
-function mk(){const s=$('#slots');s.innerHTML='';times.forEach(t=>{const d=document.createElement('div');d.className='slot';d.textContent=t+' PM';d.dataset.t=t;d.onclick=()=>pick(d);s.appendChild(d)})}
-mk();
-$$('#days div').forEach((d,i)=>d.onclick=()=>{$$('#days div').forEach(x=>x.classList.remove('on'));d.classList.add('on');day=i;mk()});
-let chosen='';
-function pick(d){$$('.slot').forEach(x=>x.classList.remove('sel'));d.classList.add('sel');chosen=d.dataset.t+' PM';
-  setTimeout(()=>{$('#when').textContent=dayNames[day]+' at '+chosen+' · Winnipeg time · 30 min on Zoom';$('#form').style.display='block';$('#ok').style.display='none';$('#modal').classList.add('open')},350)}
+const TZ='America/Winnipeg',times=[[12,0],[12,30],[13,0],[13,30],[14,0],[14,30],[15,0],[15,30],[16,0],[16,30]];
+function parts(ts,tz){const o={};new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'}).formatToParts(new Date(ts)).forEach(x=>{if(x.type!=='literal')o[x.type]=+x.value});return o}
+function offs(ts,tz){const o=parts(ts,tz);return Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute,o.second)-Math.floor(ts/1000)*1000}
+function wpg(y,m,d,h,mi){let g=Date.UTC(y,m-1,d,h,mi);for(let i=0;i<3;i++){g=Date.UTC(y,m-1,d,h,mi)-offs(g,TZ)}return g}
+function fmtD(ts,tz,opt){return new Intl.DateTimeFormat('en-US',Object.assign({timeZone:tz},opt)).format(new Date(ts))}
+function tzAbbr(ts,tz){const x=new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'short'}).formatToParts(new Date(ts)).find(p=>p.type==='timeZoneName');return x?x.value:tz}
+const myTZ=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+let dayList=[],sel=null,selSlot=null;
+function build(){const now=Date.now(),t=parts(now,TZ);dayList=[];
+  for(let i=0;i<14;i++){const u=new Date(Date.UTC(t.year,t.month-1,t.day+i)),dow=u.getUTCDay();if(dow===0)continue;
+    const y=u.getUTCFullYear(),m=u.getUTCMonth()+1,d=u.getUTCDate();
+    const slots=times.map(([h,mi])=>({h,mi,ts:wpg(y,m,d,h,mi)})).filter(s=>s.ts>now);
+    if(slots.length)dayList.push({y,m,d,dow,slots,ts:wpg(y,m,d,12,0)})}
+  const box=$('#days');box.innerHTML='';
+  dayList.forEach((x,i)=>{const el=document.createElement('div');el.innerHTML=fmtD(x.ts,TZ,{weekday:'short'}).toUpperCase()+'<small>'+fmtD(x.ts,TZ,{month:'short',day:'numeric'})+'</small>';el.onclick=()=>{sel=i;paint()};box.appendChild(el)});
+  sel=0;paint();
+  const ab=dayList.length?tzAbbr(dayList[0].ts,TZ):'';$('#tzmeta').textContent='All times are Winnipeg time ('+ab+', America/Winnipeg) · Mon to Sat · 12pm to 5pm · 30 min on Zoom';
+  if(myTZ&&myTZ!==TZ)$('#tzlocal').textContent='Your time zone: '+myTZ+'. Times below are Winnipeg time; your local time shows in the confirmation.'}
+function paint(){[...$('#days').children].forEach((e,i)=>e.classList.toggle('on',i===sel));const s=$('#slots');s.innerHTML='';const x=dayList[sel];if(!x){s.textContent='No times available right now. Please email Daniel@freedmglobal.com.';return}
+  x.slots.forEach(sl=>{const d=document.createElement('div');d.className='slot';d.textContent=fmtD(sl.ts,TZ,{hour:'numeric',minute:'2-digit'});d.onclick=()=>pick(d,sl);s.appendChild(d)})}
+function whenInfo(){const ts=selSlot.ts,w=fmtD(ts,TZ,{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' at '+fmtD(ts,TZ,{hour:'numeric',minute:'2-digit'})+' Winnipeg time ('+tzAbbr(ts,TZ)+')';
+  let loc='';if(myTZ&&myTZ!==TZ)loc=fmtD(ts,myTZ,{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' at '+fmtD(ts,myTZ,{hour:'numeric',minute:'2-digit'})+' ('+tzAbbr(ts,myTZ)+', '+myTZ+')';
+  return{w:w,loc:loc,iso:new Date(ts).toISOString()}}
+build();
+function pick(d,sl){document.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));d.classList.add('sel');selSlot=sl;const wi=whenInfo();
+  setTimeout(()=>{$('#when').textContent=wi.w+' · 30 min on Zoom'+(wi.loc?' · Your time: '+wi.loc:'');$('#form').style.display='block';$('#ok').style.display='none';$('#ferr').style.display='none';$('#modal').classList.add('open')},250)}
 function fill(){const v=['Alex Morgan','alex@email.com','Brand new','Quit my 9 to 5 in 12 months','No clear plan or guidance','Yes, ready to start','Time freedom and travel'];
   const ph=['Your name','you@email.com','Brand new, some trading, experienced',"Tell me what you're aiming for","What's in the way?",'Yes / not sure yet','Describe it'];
   v.forEach((t,i)=>{const el=$('#f'+(i+1));el.className='';el.textContent=ph[i];setTimeout(()=>{el.textContent=t;el.className='f'},400+i*320)})}
 $('#mx').onclick=()=>$('#modal').classList.remove('open');
 $('#confirm').onclick=async()=>{
   const err=$('#ferr'),btn=$('#confirm');err.style.display='none';
-  const name=$('#i1').value.trim(),email=$('#i2').value.trim();
-  if(!name||!/^\S+@\S+\.\S+$/.test(email)){err.textContent='Please add your name and a valid email so Daniel can confirm your call.';err.style.display='block';return}
-  const when=dayNames[day]+' at '+chosen+' (Winnipeg time, 30 min on Zoom)';
+  const bad=m=>{err.textContent=m;err.style.display='block'};
+  const name=$('#i1').value.trim(),email=$('#i2').value.trim(),phone=$('#i9').value.trim(),ig=$('#i8').value.trim(),digits=phone.replace(/\D/g,'');
+  if(!selSlot)return bad('Please pick a day and time first.');
+  if(name.length<2||!/\s/.test(name))return bad('Please add your full name.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return bad('Please add a valid email so Daniel can confirm your call.');
+  if(!/^\+?[\d\s().-]+$/.test(phone)||digits.length<7||digits.length>15)return bad('Please add a valid phone number (7 to 15 digits) so Daniel can reach you.');
+  if(selSlot.ts<=Date.now())return bad('That time has just passed. Please pick another time.');
+  const wi=whenInfo();
+  const f=t=>new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const det='Name: '+name+'\nPhone: '+phone+'\nEmail: '+email+'\nInstagram: '+(ig||'(not given)')+'\nZoom call, 30 min (Winnipeg time)';
+  const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Call with '+name+' (FREEDM)')+'&dates='+f(selSlot.ts)+'/'+f(selSlot.ts+1800000)+'&details='+encodeURIComponent(det)+'&ctz=America/Winnipeg';
   btn.disabled=true;btn.textContent='Sending...';
   try{
-    const r=await fetch('https://formsubmit.co/ajax/Daniel@freedmglobal.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'New call booking: '+name+' · '+when,_replyto:email,_captcha:'false',_template:'table',Time_slot:when,Name:name,Email:email,Phone_or_Instagram:$('#i8').value,Experience_level:$('#i3').value,Goals_6_12_months:$('#i4').value,Blockers:$('#i5').value,Ready_to_start:$('#i6').value,Life_after_goal:$('#i7').value})});
-    const d=await r.json().catch(()=>({}));
+    const ac=new AbortController();const to=setTimeout(()=>ac.abort(),25000);
+    const r=await fetch('https://formsubmit.co/ajax/Daniel@freedmglobal.com',{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'New call booking: '+wi.w+' - '+name,_replyto:email,_captcha:'false',_template:'table',Date_and_time:wi.w+' (30 min, Zoom)',Visitor_local_time:wi.loc||'Same as Winnipeg',Booked_slot_UTC:wi.iso,Add_to_Google_Calendar:gcal,Name:name,Email:email,Phone:phone,Instagram:ig||'(not given)',Experience_level:$('#i3').value,Goals_6_12_months:$('#i4').value,Blockers:$('#i5').value,Ready_to_start:$('#i6').value,Life_after_goal:$('#i7').value})});
+    clearTimeout(to);const d=await r.json().catch(()=>({}));
     if(!r.ok||String(d.success)!=='true')throw new Error(d.message||('HTTP '+r.status));
-    $('#form').style.display='none';$('#ok').style.display='block';$('#okmsg').textContent='Got it. Daniel will confirm your call by email. ('+when+')';
-  }catch(e){err.textContent='Sorry, your request did not go through ('+e.message+'). Please try again, or email Daniel@freedmglobal.com.';err.style.display='block'}
+    $('#form').style.display='none';$('#ok').style.display='block';$('#okmsg').textContent='Got it. Your call is requested for '+wi.w+', 30 min on Zoom'+(wi.loc?' (your time: '+wi.loc+')':'')+'. Daniel will confirm your call by email.';
+  }catch(e){bad('Sorry, your request did not go through ('+(e.name==='AbortError'?'it took too long':e.message)+'). Please try again, or email Daniel@freedmglobal.com.')}
   finally{btn.disabled=false;btn.textContent='Confirm my call →'}
 };
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')});
