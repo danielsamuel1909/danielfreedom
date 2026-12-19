@@ -10,9 +10,10 @@
 <meta property="og:url" content="https://danielfreedom.vercel.app/">
 <meta property="og:image" content="https://danielfreedom.vercel.app/img/stage.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#061436">
+<meta name="theme-color" content="#061436" id="tc">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <style>
 :root{--ink:#061436;--ink2:#0a1d52;--navy:#0c2a6e;--cream:#f2f8ff;--paper:#fff;--txt:#0b1230;--mut:#5b6685;--ember:#18b2ff;--ember2:#0a9cf5;--blue:#4cc0ff;--grad:linear-gradient(100deg,#0a9cf5,#0086e8 55%,#0063cf);--r:999px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -310,13 +311,90 @@ footer b{color:#fff;letter-spacing:.2em}
 .pkr a.q:hover{background:var(--txt);color:#fff}
 .pkd{text-align:center;color:var(--mut);font-size:13px;padding:14px 0;font-style:italic}
 @media(max-width:700px){.pkr{grid-template-columns:1fr}.pkr a.q{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}}
-.bookbtn{width:100%;justify-content:center;font-size:18px;padding:18px 24px;min-height:58px}.embedwrap{background:#fff;border-radius:18px;overflow:hidden}.embedwrap iframe{display:block;min-height:620px}@media(max-width:600px){.cal{padding:18px}.embedwrap iframe{height:760px}}</style></head><body>
+.bookbtn{width:100%;justify-content:center;font-size:18px;padding:18px 24px;min-height:58px}.embedwrap{background:#fff;border-radius:18px;overflow:hidden}.embedwrap iframe{display:block;min-height:620px}@media(max-width:600px){.cal{padding:18px}.embedwrap iframe{height:760px}}
+/* ===== LIGHT MODE (scoped) ===== */
+html.light body{background:#fff}
+html.light nav{background:rgba(255,255,255,.86);color:var(--txt);border:1px solid rgba(12,42,110,.08);box-shadow:0 10px 40px rgba(12,42,110,.1)}
+html.light .brand small{opacity:.55}
+html.light .ds{box-shadow:0 0 0 3px rgba(10,156,245,.15)}
+html.light .hero{background:radial-gradient(900px 700px at 82% 35%,rgba(10,156,245,.2),transparent 62%),radial-gradient(800px 600px at 4% 100%,rgba(76,192,255,.28),transparent 60%),linear-gradient(180deg,#ffffff,#eaf5ff);color:var(--txt)}
+html.light .hero:before{background-image:linear-gradient(rgba(12,42,110,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(12,42,110,.045) 1px,transparent 1px)}
+html.light .hero h1{color:#0a1d52}
+html.light .hero p.lead{color:#46557c}
+html.light .hero .mini{color:#5b6685}
+html.light .hero .mini a{color:#0a63d0}
+html.light .hero .chip{background:#fff;border:1px solid rgba(12,42,110,.1);color:#0a3fb0;box-shadow:0 6px 20px rgba(12,42,110,.08)}
+html.light .hero em.g{background:linear-gradient(100deg,#0a8ff0,#0070d8 60%,#0052b0);-webkit-background-clip:text;background-clip:text}
+html.light .hero .btn.glass{background:#fff;color:#0a1d52;border:1px solid rgba(12,42,110,.16);box-shadow:0 6px 20px rgba(12,42,110,.08)}
+html.light .hero .btn.glass:hover{background:#f2f8ff}
+html.light .proof{border-top-color:rgba(12,42,110,.12)}
+html.light .proof b{color:#0a1d52}
+html.light .proof span{color:#6a7699}
+html.light .arch{border:3px solid #fff;box-shadow:0 30px 80px rgba(10,100,220,.28),0 0 0 1px rgba(12,42,110,.06)}
+html.light .arch:after{background:linear-gradient(180deg,transparent 70%,rgba(12,42,110,.25))}
+html.light .ring{border-color:rgba(10,156,245,.5)}
+html.light .gchip{background:rgba(255,255,255,.92);border:1px solid rgba(12,42,110,.08);color:#5b6685;box-shadow:0 18px 40px rgba(12,42,110,.15)}
+html.light .gchip b{color:#0a1d52}
+html.light .scroll{color:#6a7699}
+html.light .scroll:after{border-color:#6a7699}
+html.light section.s{padding:140px 0}
+html.light .light{background:#fff}
+html.light #life{background:linear-gradient(180deg,#f4f9ff,#fff)}
+html.light #pillars{background:linear-gradient(180deg,#fff,#eef6ff)}
+html.light #faq{background:#fff}
+html.light .light:before{background:radial-gradient(circle,rgba(10,156,245,.12),transparent 65%)}
+html.light .light:after{background:radial-gradient(circle,rgba(76,192,255,.14),transparent 65%)}
+html.light h2{letter-spacing:-.04em}
+html.light .light h2{color:#0a1d52}
+html.light .sub{font-size:20px}
+html.light .chap,html.light .bc,html.light .jc,html.light .stat,html.light .pod,html.light .pkr,html.light .faq-i{box-shadow:0 12px 40px rgba(12,42,110,.07);border:1px solid rgba(12,42,110,.05)}
+html.light .gal{gap:22px}
+html.light .gi{border:0;border-radius:26px;box-shadow:0 18px 44px rgba(12,42,110,.14);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+html.light .gi:hover{transform:translateY(-6px);box-shadow:0 28px 60px rgba(10,100,220,.25)}
+html.light .gi:after{background:linear-gradient(180deg,transparent 78%,rgba(12,42,110,.28))}
+html.light .gi span{background:rgba(255,255,255,.92);color:#0a1d52;backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(12,42,110,.15)}
+html.light .ipic{border:0;box-shadow:0 30px 70px rgba(12,42,110,.22)}
+html.light .icap{background:rgba(255,255,255,.92);color:#0a1d52}
+html.light .itxt p{color:#46557c}
+html.light .itxt h3{color:#0a1d52}
+html.light .team{border:0;box-shadow:0 30px 70px rgba(12,42,110,.22)}
+html.light .tcap{background:linear-gradient(180deg,transparent,rgba(10,29,82,.78))}
+html.light .tcap h3{color:#fff}
+html.light .pc{background:#fff;border:1px solid rgba(12,42,110,.06);box-shadow:0 12px 40px rgba(12,42,110,.07)}
+html.light .pc:hover{border-color:#18b2ff;box-shadow:0 22px 54px rgba(10,150,245,.2)}
+html.light .pc small{color:#0a63d0}
+html.light .pc h3{color:#0a1d52}
+html.light .pc p{color:#5b6685}
+html.light .fz{background:radial-gradient(900px 500px at 50% 40%,rgba(10,156,245,.16),transparent 70%),linear-gradient(180deg,#eef6ff,#fff)}
+html.light .fz h2{color:#0a1d52}
+html.light .fz h2 em{background:linear-gradient(100deg,#0a8ff0,#0052b0);-webkit-background-clip:text;color:transparent}
+html.light .fz .hd p{color:#46557c}
+html.light .fz .stage{box-shadow:0 30px 80px rgba(10,100,220,.2),inset 0 0 0 1px rgba(12,42,110,.06);border:1px solid rgba(12,42,110,.06)}
+html.light .fz .surf span{background:#fff;border:1px solid rgba(10,100,220,.25);color:#0a3fb0}
+html.light .fz .tag{background:#fff;color:#0a3fb0;box-shadow:0 6px 20px rgba(12,42,110,.08)}
+html.light .kq{box-shadow:0 30px 80px rgba(12,42,110,.25)}
+html.light footer{background:#0a1d52}
+html.light ::selection{background:#bfe3ff}
+.hero .wrap>*{min-width:0}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .mini{flex-wrap:wrap;gap:10px 22px}.proof{gap:22px;flex-wrap:wrap}.heroimg{justify-self:center;width:min(380px,86%)}.gchip.a{left:-8px}.gchip.b{right:-8px}.ring{inset:-12px}}
+
+/* theme toggle */
+.tt{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin-left:10px;margin-right:2px;transition:transform .25s,background .25s;padding:0;font-family:inherit}
+.tt:hover{transform:rotate(18deg) scale(1.06);background:rgba(255,255,255,.2)}
+.tt svg{width:21px;height:21px;display:block}
+.tt .sun{display:block}.tt .moon{display:none}
+html.light .tt .sun{display:none}html.light .tt .moon{display:block}
+nav.light .tt,html.light .tt{border-color:rgba(12,42,110,.16);background:#fff;color:#0a1d52;box-shadow:0 4px 14px rgba(12,42,110,.1)}
+nav.light .tt:hover,html.light .tt:hover{background:#eaf5ff}
+.navr{display:flex;align-items:center}
+body,section,nav,.gi,.pc,.chap,.bc,.jc{transition:background-color .4s,color .4s}
+</style></head><body>
 <div id="cur"></div><div id="dot"></div>
 
 <nav id="nav">
   <div class="brand"><img class="ds" src="img/ds.png" alt="DS"><div>DANIEL SAMUEL<small>FREEDM</small></div></div>
   <ul><li><a href="#who">Story</a></li><li><a href="#life">Lifestyle</a></li><li><a href="#freedm">FREEDM</a></li><li><a href="#pillars">Pillars</a></li><li><a href="#packages">Packages</a></li><li><a href="#faq">FAQ</a></li></ul>
-  <a class="btn fill sm" href="#book">Book a call</a>
+  <span class="navr"><a class="btn fill sm" href="#book">Book a call</a><button class="tt" id="themeBtn" type="button" aria-label="Switch between dark and light mode" title="Dark / light mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button></span>
 </nav>
 
 <header class="hero" id="top">
@@ -583,5 +661,20 @@ $('#confirm').onclick=async()=>{
 };
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')});
 </script>
-<script>document.querySelectorAll('.fz .bd').forEach(b=>{const f=()=>{document.querySelectorAll('.fz .bd').forEach(x=>x.classList.remove('on'));b.classList.add('on');const[n,t]=b.dataset.t.split('|');document.getElementById('fztip').innerHTML='<b>'+n+'.</b> '+t};b.addEventListener('mouseenter',f);b.addEventListener('click',f)});</script>
+<script>document.querySelectorAll('.fz .bd').forEach(b=>{const f=()=>{document.querySelectorAll('.fz .bd').forEach(x=>x.classList.remove('on'));b.classList.add('on');const[n,t]=b.dataset.t.split('|');document.getElementById('fztip').innerHTML='<b>'+n+'.</b> '+t};b.addEventListener('mouseenter',f);b.addEventListener('click',f)});
+// theme toggle
+(function(){
+  const root=document.documentElement,secs={life:['s dark','s light alt'],pillars:['s dark','s light']},tc=document.getElementById('tc');
+  function apply(light){
+    root.classList.toggle('light',light);
+    Object.keys(secs).forEach(id=>{const el=document.getElementById(id);if(el){el.className=light?secs[id][1]:secs[id][0];el.setAttribute('data-nav',light?'light':'dark')}});
+    const fz=document.getElementById('freedm');if(fz)fz.setAttribute('data-nav',light?'light':'dark');
+    if(tc)tc.setAttribute('content',light?'#ffffff':'#061436');
+    const b=document.getElementById('themeBtn');if(b)b.setAttribute('aria-pressed',light?'true':'false');
+    if(typeof navTheme==='function')navTheme();
+  }
+  apply(root.classList.contains('light'));
+  document.getElementById('themeBtn').addEventListener('click',()=>{const l=!root.classList.contains('light');apply(l);try{localStorage.setItem('theme',l?'light':'dark')}catch(e){}});
+})();
+</script>
 </body></html>
