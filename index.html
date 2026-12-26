@@ -18,7 +18,7 @@
 :root{--ink:#061436;--ink2:#0a1d52;--navy:#0c2a6e;--cream:#f2f8ff;--paper:#fff;--txt:#0b1230;--mut:#5b6685;--ember:#18b2ff;--ember2:#0a9cf5;--blue:#4cc0ff;--grad:linear-gradient(100deg,#0a9cf5,#0086e8 55%,#0063cf);--r:999px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--ink);color:#fff;overflow-x:hidden;cursor:none}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--ink);color:#fff;overflow-x:clip;cursor:none}
 a,button,.slot,.faq-q,.btn{cursor:none}
 .wrap{width:min(1240px,92vw);margin:0 auto;position:relative}
 .mono{font-family:"JetBrains Mono",monospace;font-weight:500}
@@ -87,9 +87,9 @@ h1{font-size:clamp(46px,6vw,86px);line-height:1.02;font-weight:800;letter-spacin
 .tick b{color:var(--ember)}.up{color:#4fe0a4}.dn{color:#ff7a8a}
 @keyframes marq{to{transform:translateX(-50%)}}
 /* scroll zoom */
-.zoom{height:380vh;position:relative;background:var(--ink)}
+.zoom{height:220vh;position:relative;background:var(--ink)}
 .zs{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.zf{position:absolute;width:26vw;height:34vh;border-radius:200px 200px 24px 24px;overflow:hidden;will-change:width,height,border-radius;box-shadow:0 0 80px rgba(0,150,245,.35);border:2px solid rgba(0,170,255,.7)}
+.zf{position:absolute;width:60vw;height:74vh;border-radius:200px 200px 24px 24px;overflow:hidden;will-change:width,height,border-radius;box-shadow:0 0 80px rgba(0,150,245,.35);border:2px solid rgba(0,170,255,.7)}
 .zf img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;will-change:transform}
 .zshade{position:absolute;inset:0;background:rgba(7,11,26,.35)}
 .zt1,.zt2{position:absolute;text-align:center;z-index:3;width:min(1000px,90vw);will-change:transform,opacity}
@@ -388,7 +388,7 @@ nav.light .tt,html.tl .tt{border-color:rgba(12,42,110,.16);background:#fff;color
 nav.light .tt:hover,html.tl .tt:hover{background:#eaf5ff}
 .navr{display:flex;align-items:center}
 body,section,nav,.gi,.pc,.chap,.bc,.jc{transition:background-color .4s,color .4s}
-@media(max-width:520px){nav{padding:8px 10px 8px 12px;width:94vw}.brand{font-size:11px;letter-spacing:.06em;gap:8px;white-space:nowrap}.brand small{display:none}.ds{width:36px;height:36px}.navr .btn{white-space:nowrap;padding:10px 14px;font-size:13px}.tt{width:38px;height:38px;margin-left:6px}.tt svg{width:18px;height:18px}}nav.light:before,nav.light:after{display:none!important}html{overflow-x:hidden}</style></head><body>
+@media(max-width:520px){nav{padding:8px 10px 8px 12px;width:94vw}.brand{font-size:11px;letter-spacing:.06em;gap:8px;white-space:nowrap}.brand small{display:none}.ds{width:36px;height:36px}.navr .btn{white-space:nowrap;padding:10px 14px;font-size:13px}.tt{width:38px;height:38px;margin-left:6px}.tt svg{width:18px;height:18px}}nav.light:before,nav.light:after{display:none!important}html{overflow-x:clip}</style></head><body>
 <div id="cur"></div><div id="dot"></div>
 
 <nav id="nav">
@@ -618,7 +618,7 @@ addEventListener('scroll',navTheme);navTheme();
 const zoom=$('#zoom'),zf=$('#zf'),zt1=$('#zt1'),zt2=$('#zt2'),zimg=zf.querySelector('img');
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ez=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 function sz(){const r=zoom.getBoundingClientRect(),p=cl(-r.top/(r.height-innerHeight));
- const e=ez(cl(p/.7));zf.style.width=(26+74*e)+'vw';zf.style.height=(34+66*e)+'vh';zf.style.borderRadius=(200*(1-e))+'px '+(200*(1-e))+'px '+(24*(1-e))+'px '+(24*(1-e))+'px';zf.style.borderWidth=e>.98?0:2;
+ const e=ez(cl(p/.7));const w0=innerWidth<=900?88:60,h0=innerWidth<=900?72:74;zf.style.width=(w0+(100-w0)*e)+'vw';zf.style.height=(h0+(100-h0)*e)+'vh';zf.style.borderRadius=(200*(1-e))+'px '+(200*(1-e))+'px '+(24*(1-e))+'px '+(24*(1-e))+'px';zf.style.borderWidth=e>.98?0:2;
  zimg.style.transform='scale('+(1.5-.5*e+(p>.7?(p-.7)*.8:0))+')';
  zt1.style.opacity=1-cl(p/.3);zt1.style.transform='scale('+(1+p*1.6)+')';
  const q=cl((p-.62)/.25);zt2.style.opacity=q;zt2.style.transform='scale('+(.85+.15*q)+')';}
